@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ops Floor TV</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #0b0d12;
+      color: #e6e8ee;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    iframe {
+      width: 100vw;
+      height: 100vh;
+      border: 0;
+      display: block;
+    }
+    #now-showing {
+      position: fixed;
+      bottom: 16px;
+      right: 24px;
+      padding: 8px 14px;
+      background: rgba(11, 13, 18, 0.85);
+      border: 1px solid rgba(230, 232, 238, 0.15);
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    #now-showing .label {
+      opacity: 0.6;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="dash" src=""></iframe>
+  <div id="now-showing"><span class="label">Showing:</span><span id="tl-name">—</span></div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const iframe = document.getElementById('dash');
+      const nameEl = document.getElementById('tl-name');
+
+      function show(i) {
+        const view = VIEWS[i];
+        iframe.src = view.url;
+        nameEl.textContent = view.name;
+      }
+
+      let i = 0;
+      show(i);
+
+      if (VIEWS.length > 1 && ROTATION_MS > 0) {
+        setInterval(function () {
+          i = (i + 1) % VIEWS.length;
+          show(i);
+        }, ROTATION_MS);
+      }
+    })();
+  </script>
+</body>
+</html>
